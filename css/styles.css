@@ -378,7 +378,7 @@ p { margin: 0 0 1em; }
 .form { display: grid; gap: 20px; }
 .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .form__attend { display: grid; gap: 20px; transition: opacity .3s; }
-.form__attend.is-off { display: none; }
+.form__attend.is-off .attend-only { display: none; }
 .field { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .field > span, .field legend { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 500; padding: 0; margin-bottom: 6px; }
 .field input[type="text"], .field input[type="tel"], .field select, .field textarea {

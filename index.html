@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/hero.webp?v=6" media="(min-width: 761px)">
   <link rel="preload" as="image" href="img/hero-movil.webp?v=6" media="(max-width: 760px)">
-  <link rel="stylesheet" href="css/styles.css?v=16">
+  <link rel="stylesheet" href="css/styles.css?v=17">
 </head>
 <body class="is-locked">
 
@@ -355,17 +355,6 @@
       </div>
     </div>
 
-    <div class="explore reveal">
-      <h3>¿Te quedas el fin de semana? Qué hacer cerca</h3>
-      <div class="explore__grid">
-        <div><strong>Centro Histórico de Mérida</strong><p>La Catedral de San Ildefonso, la Plaza Grande y los mercados de artesanías, a unos pasos de la iglesia.</p></div>
-        <div><strong>Paseo de Montejo</strong><p>Casonas de principios del siglo XX, cafés y el Palacio Cantón.</p></div>
-        <div><strong>Cenotes de Cuzamá</strong><p>Tres cenotes a los que llegas en truck jalado por caballo, muy cerca de Seyé.</p></div>
-        <div><strong>Izamal</strong><p>El pueblo mágico amarillo, a menos de una hora.</p></div>
-        <div><strong>Uxmal</strong><p>Zona arqueológica maya, a hora y cuarto de Mérida.</p></div>
-        <div><strong>Progreso</strong><p>Playa y malecón, a 40 minutos de Mérida.</p></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -396,16 +385,10 @@
       </header>
 
       <form class="form" id="rsvpForm" novalidate>
-        <div class="form__row">
-          <label class="field">
-            <span>Nombre completo *</span>
-            <input type="text" name="nombre" id="rsvpName" required autocomplete="name" placeholder="Ej. Familia Aguilar Trujillo">
-          </label>
-          <label class="field">
-            <span>Teléfono / WhatsApp</span>
-            <input type="tel" name="telefono" autocomplete="tel" placeholder="10 dígitos">
-          </label>
-        </div>
+        <label class="field">
+          <span>Teléfono / WhatsApp</span>
+          <input type="tel" name="telefono" autocomplete="tel" placeholder="10 dígitos">
+        </label>
 
         <fieldset class="field">
           <legend>¿Nos acompañas? *</legend>
@@ -416,15 +399,15 @@
         </fieldset>
 
         <div class="form__attend" id="attendFields">
-          <label class="field">
+          <label class="field attend-only">
             <span>Número de asistentes</span>
             <select name="asistentes" id="guestCount"></select>
           </label>
           <div class="field" id="nombresWrap">
-            <span class="field__titulo">¿Quiénes vienen?</span>
+            <span class="field__titulo" id="nombresTitulo">¿Quiénes vienen? *</span>
             <div class="nombres" id="nombresInvitados"></div>
           </div>
-          <label class="field">
+          <label class="field attend-only">
             <span>Una canción que no puede faltar 🎶</span>
             <input type="text" name="cancion" placeholder="Para la lista de ARAZ Producciones">
           </label>
@@ -500,6 +483,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/app.js?v=11" defer></script>
+<script src="js/app.js?v=12" defer></script>
 </body>
 </html>

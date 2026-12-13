@@ -59,7 +59,6 @@
     const banner = $("#guestBanner");
     banner.textContent = `${invitado}, esta invitación es para ti`;
     banner.hidden = false;
-    $("#rsvpName").value = invitado;
   }
   $("#passesInfo").innerHTML = `Hemos reservado <strong>${pases}</strong> ${pases === 1 ? "lugar" : "lugares"} en tu honor.`;
   const guestCount = $("#guestCount");
@@ -293,9 +292,13 @@
   const nombresWrap = $("#nombresWrap");
   const nombresCaja = $("#nombresInvitados");
 
+  const nombresTitulo = $("#nombresTitulo");
+
   function pintarNombres() {
     if (!nombresCaja) return;
-    const total = Number(guestCount.value || 1);
+    const viene = form.asistencia.value !== "no";
+    const total = viene ? Number(guestCount.value || 1) : 1;
+    if (nombresTitulo) nombresTitulo.textContent = viene ? "¿Quiénes vienen? *" : "¿Quién nos avisa? *";
     const previos = $$("input", nombresCaja).map((i) => i.value);
     nombresCaja.innerHTML = "";
     for (let i = 1; i <= total; i++) {
@@ -306,9 +309,10 @@
       const campo = document.createElement("input");
       campo.type = "text";
       campo.name = "invitado_" + i;
-      campo.placeholder = i === 1 ? "Nombre de quien confirma" : "Nombre del invitado " + i;
+      campo.placeholder = i === 1 ? (viene ? "Nombre de quien confirma" : "Tu nombre") : "Nombre del invitado " + i;
       campo.autocomplete = "off";
       if (previos[i - 1]) campo.value = previos[i - 1];
+      else if (i === 1 && invitado) campo.value = invitado;
       fila.append(etiqueta, campo);
       nombresCaja.appendChild(fila);
     }
@@ -322,14 +326,9 @@
     const v = form.asistencia.value;
     attendFields.classList.toggle("is-off", v === "no");
   }
-  $("#rsvpName").addEventListener("input", (e) => {
-    const primero = $("input[name='invitado_1']", nombresCaja);
-    if (primero && !primero.dataset.tocado) primero.value = e.target.value;
-  });
-  nombresCaja.addEventListener("input", (e) => { e.target.dataset.tocado = "1"; });
-
   $$('input[name="asistencia"]', form).forEach((r) => r.addEventListener("change", () => {
     syncAttend();
+    pintarNombres();
     r.closest(".field").classList.remove("is-invalid");
     formError.hidden = true;
   }));
@@ -353,10 +352,11 @@
     e.preventDefault();
     formError.hidden = true;
     $$(".field", form).forEach((f) => f.classList.remove("is-invalid"));
-    const nameInput = form.nombre;
+    nombresWrap.classList.remove("is-invalid");
+    const primerNombre = $("input[name='invitado_1']", nombresCaja);
     const errors = [];
-    if (nameInput.value.trim().length < 3) {
-      nameInput.closest(".field").classList.add("is-invalid");
+    if (!primerNombre || primerNombre.value.trim().length < 3) {
+      nombresWrap.classList.add("is-invalid");
       errors.push("tu nombre");
     }
     if (!form.asistencia.value) {
@@ -369,8 +369,8 @@
       return;
     }
     const data = Object.fromEntries(new FormData(form).entries());
-    data.nombre = data.nombre.trim();
     const nombres = $$("input", nombresCaja).map((i) => i.value.trim()).filter(Boolean);
+    data.nombre = nombres[0] || "";
     data.acompanantes = data.asistencia === "si" ? nombres.join(", ") : "";
     $$("input", nombresCaja).forEach((i) => { delete data[i.name]; });
     data.invitado = invitado || null;
@@ -402,6 +402,9 @@
       }
     });
     syncAttend();
+    pintarNombres();
+    const previos = (savedRsvp.acompanantes || savedRsvp.nombre || "").split(",").map((t) => t.trim());
+    $$("input", nombresCaja).forEach((inp, i) => { if (previos[i]) inp.value = previos[i]; });
     showDone(savedRsvp);
     if (savedRsvp.enviado === false) {
       enviarRsvp(savedRsvp).then((ok) => { if (ok) marcarEnviado(savedRsvp, true); });
