@@ -73,7 +73,10 @@
   const intro = $("#intro");
   let alreadyOpened = false;
   try { alreadyOpened = sessionStorage.getItem("dye27_open") === "1"; } catch (e) { alreadyOpened = false; }
+  let yaAbrio = false;
   function openInvite() {
+    if (yaAbrio) return;
+    yaAbrio = true;
     intro.classList.add("is-open");
     document.body.classList.remove("is-locked");
     try { sessionStorage.setItem("dye27_open", "1"); } catch (e) { /* modo privado: solo no se recuerda */ }
@@ -83,7 +86,9 @@
     intro.hidden = true;
     document.body.classList.remove("is-locked");
   } else {
-    $("#openInvite").addEventListener("click", openInvite);
+    // Cualquier toque dentro del sobre abre, no solo el sello: si la imagen
+    // del sello no carga o el invitado no entiende la indicacion, no se queda atorado.
+    intro.addEventListener("click", openInvite);
     intro.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openInvite(); });
   }
 
