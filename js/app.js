@@ -174,7 +174,7 @@
   const toICSDate = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const evTitle = "Boda de Dariana y Erick";
   const evPlace = "Rectoría El Jesús Tercera Orden, Calle 60 x 59-A, Centro, Mérida, Yuc.";
-  const evDesc = "Misa 3:00 p.m. en la Rectoría El Jesús Tercera Orden, Mérida. Recepción 6:45 p.m. en la Hacienda Xuku, Seyé. Info: https://darianayerick.com";
+  const evDesc = "Misa 3:00 p.m. en la Rectoría El Jesús Tercera Orden, Mérida. Recepción 6:00 p.m. en la Hacienda Xuku, Seyé. Info: https://darianayerick.com";
   $("#gcalLink").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=" + encodeURIComponent(evTitle) +
     "&dates=" + toICSDate(CONFIG.fecha) + "/" + toICSDate(CONFIG.fin) +
